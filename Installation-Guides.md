@@ -1,4 +1,5 @@
-Assorted links to pages in the wiki describing the installation process for PanoPuppet on different platforms.
+Installation processes for different dists are found here.
+* [RHEL6](#RHEL6)
 
-## Redhat Enterprise Linux 6
+## RHEL6
 Installation process for RHEL6 is located here: Link here
