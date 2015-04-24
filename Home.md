@@ -1,5 +1,3 @@
-Welcome to the panopuppet wiki!
-
 # Background
 Panopuppet is a [Puppet](https://puppetlabs.com/) dashboard that uses PuppetDB to retrieve and show the majority of information availble in your puppet infrastructure.
 
