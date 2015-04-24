@@ -1,0 +1,1 @@
+Assorted links to pages in the wiki describing the installation process for PanoPuppet on different platforms.
