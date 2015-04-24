@@ -1,4 +1,3 @@
-# Background
 Panopuppet is a [Puppet](https://puppetlabs.com/) dashboard that uses PuppetDB to retrieve and show the majority of information availble in your puppet infrastructure.
 
 Panopuppet is relativly new and started in February 2015 and started out as a home project. PanoPuppet is written using Python3 and and I do not believe that PanoPuppet is backwards-compatible with Python2. 
