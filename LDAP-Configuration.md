@@ -1,3 +1,3 @@
-# LDAP/Active Directory Connection
+## LDAP/Active Directory Connection
 
-# Configuring user permissions via their groups
+## Configuring user permissions via their groups
