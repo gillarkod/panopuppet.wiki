@@ -10,9 +10,3 @@ Most of the features derive from the old Puppet Dashboard, features that were ex
 This is an example of a feature thats availble in PanoPuppet. If configured to use the filebucket and fileserver features on the Puppetmaster, it can fetch the old and new file resources and generate a coloured diff between them.
 
 To learn more about the installtion process for PanoPuppet you find articles in this wiki describing the installation process. As of right now there are no modules that install or configure panopuppet automatically.
-
-## LDAP Support
-PanoPuppet can authenticate users via LDAP or by registering users in the django admin page.
-The LDAP functionality can be tricky so I'd recommend have some kind of knowledge about your LDAP or Active Directory Servers.
-There are many ways to configure it and the standard configuration set in PanoPuppet may not work for your environment.
-If it doesn't work the way you wish I suggest reading this [page](https://pythonhosted.org/django-auth-ldap/) to get a better understanding of how you can configure it to work for your environment.
