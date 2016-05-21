@@ -4,6 +4,7 @@ Installation processes for different distributions are found here.
   * [RHEL/CentOS 7](#rhelcentos-7)
 * Ubuntu/Debian
   * [Debian/Jessie](#debianjessie)
+
 ## RHEL/CentOS 6
 This installation "guide" assumes that panopuppet has been extracted to /srv/repo
 ```
