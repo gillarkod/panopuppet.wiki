@@ -1,8 +1,7 @@
 Installation processes for different distributions are found here.
 * RHEL
-  * [RHEL6](#RHEL6)
+  * [RHEL/CentOS 6](#RHEL6)
 
-## RHEL6
 ## RHEL/CentOS 6
 This installation "guide" assumes that panopuppet has been extracted to /srv/repo
 ```
