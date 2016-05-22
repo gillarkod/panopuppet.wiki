@@ -187,11 +187,13 @@ if __name__ == "__main__":
     from django.core.management import execute_from_command_line
     execute_from_command_line(sys.argv)
 ```
-We can now our 
-Should say that it will place all the staticfiles here: `/opt/rh/httpd24/root/var/www/pp.your.domain.com/staticfiles`
+We can now collect the staticfiles required for panopuppet and django admin pages.
+The reason we do this manually is so that all the css files for both panopuppet and the django admin pages are present in the same directory.
 ```
 $ sudo python manage.py collectstatic
 ```
+**When running the above command you should see a statement confirming the location of where the staticfiles will be placed. If all is configured correct in `config.yaml` you should get this path: `/opt/rh/httpd24/root/var/www/pp.your.domain.com/staticfiles`**
+
 Create the migrations.
 ```
 $ sudo python manage.py makemigrations
