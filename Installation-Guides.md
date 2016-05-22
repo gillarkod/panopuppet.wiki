@@ -1,9 +1,125 @@
 Installation processes for different distributions are found here.
+
 * RHEL
   * [RHEL/CentOS 6](#rhelcentos-6)
   * [RHEL/CentOS 7](#rhelcentos-7)
 * Ubuntu/Debian
   * [Debian/Jessie](#debianjessie)
+
+## Installing using Pip Install
+
+7) Create Panopuppet config for httpd24.
+```
+sudo vim /opt/rh/httpd24/root/etc/httpd/conf.d/panopuppet.conf
+```
+Contents;
+```
+WSGISocketPrefix /var/run/wsgi
+<VirtualHost *:80>
+    ServerName pp.your.domain.com
+    WSGIDaemonProcess panopuppet user=apache group=apache threads=5 python-path=/opt/rh/rh-python34/root/usr/lib/python3.4/site-packages
+    WSGIScriptAlias / /opt/rh/httpd24/root/var/www/pp.your.domain.com/wsgi.py
+    ErrorLog /var/log/httpd24/panopuppet.error.log
+    CustomLog /var/log/httpd24/panopuppet.access.log combined
+
+    Alias /static /opt/rh/httpd24/root/var/www/pp.your.domain.com/staticfiles
+
+    <Directory /opt/rh/httpd24/root/var/www/pp.your.domain.com/staticfiles>
+        Require all granted
+    </Directory>
+
+    <Directory /opt/rh/rh-python34/root/usr/lib/python3.4/site-packages/panopuppet-1.3-py3.4.egg>
+        WSGIProcessGroup panopuppet
+        Require all granted
+    </Directory>
+</VirtualHost>
+```
+8) Create folders for static files, wsgi.py, manage.py, config.yaml
+```
+sudo mkdir /opt/rh/httpd24/root/var/www/pp.your.domain.com
+cd /opt/rh/httpd24/root/var/www/pp.your.domain.com
+sudo touch config.yaml manage.py wsgi.py
+```
+
+9) Populate the PanoPuppet configuration and make sure that it will work for your PuppetDB Environment.
+Important configuration that you need to set. The rest you will have to work out yourself (PuppetDB, Run Time, SSL Certificates etc..)
+```
+SQLITE_DIR: '/opt/rh/httpd24/root/var/www/pp.your.domain.com/'
+SECRET_KEY: <CHANGE TO SOMETHING ELSE>
+DEBUG: false
+TEMPLATE_DEBUG: false
+ALLOWED_HOSTS:
+  - '*' # Allow all to access basically
+LANGUAGE_CODE: <your lang code>
+TIME_ZONE: <Your preferred timezone>
+STATIC_ROOT: '/opt/rh/httpd24/root/var/www/pp.takeshi.se/staticfiles'
+```
+
+10) Populate wsgi.py and configure it with the location for the PanoPuppet configuration file.
+_I will assume that you are still in the folder we changed our cwd to in step 8._
+```
+sudo vim wsgi.py
+```
+Contents;
+```
+"""
+WSGI config for puppet project.
+It exposes the WSGI callable as a module-level variable named ``application``.
+For more information on this file, see
+https://docs.djangoproject.com/en/1.7/howto/deployment/wsgi/
+"""
+
+import os
+
+"""
+If you have another location for the config, uncomment the line below and insert a static path to the config file.
+"""
+os.environ['PP_CFG'] = '/opt/rh/httpd24/root/var/www/pp.your.domain.com/config.yaml'
+
+
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "panopuppet.puppet.settings")
+from django.core.wsgi import get_wsgi_application
+
+application = get_wsgi_application()
+```
+
+11) Populate manage.py and collect staticfiles, populate database, create super user.
+```
+vim manage.py
+```
+Contents;
+```
+#!/usr/bin/env python
+import os
+import sys
+
+os.environ['PP_CFG'] = '/opt/rh/httpd24/root/var/www/pp.your.domain.com/config.yaml'
+
+if __name__ == "__main__":
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "panopuppet.puppet.settings")
+    from django.core.management import execute_from_command_line
+    execute_from_command_line(sys.argv)
+```
+We can now our 
+Should say that it will place all the staticfiles here: `/opt/rh/httpd24/root/var/www/pp.your.domain.com/staticfiles`
+```
+sudo python manage.py collectstatic
+```
+Create the migrations.
+```
+sudo python manage.py makemigrations
+```
+Create the database and also make a superuser accounts
+```
+sudo python manage.py syncdb
+```
+
+12)
+Set the correct owner and perms to the /var/www/pp.your.domain.com folder
+```
+sudo chown -R apache:apache /opt/rh/httpd24/root/var/www/pp.your.domain.com
+```
+
 
 ## RHEL/CentOS 6
 This installation "guide" assumes that panopuppet has been extracted to /srv/repo
