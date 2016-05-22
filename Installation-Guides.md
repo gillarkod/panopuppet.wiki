@@ -4,7 +4,7 @@ Installation processes for different distributions are found here.
   * RHEL
     * [RHEL/CentOS 7 (with setup.py)](#rhelcentos-7-with-setuppy)
 
-* __**Deprecated Guides**__
+* **Deprecated Guides**
   * RHEL
     * [RHEL/CentOS 6](#rhelcentos-6)
 
