@@ -1,5 +1,6 @@
 One could ask, how does panopuppet look?
-# Screenshots
+So take a look and imagine it available in your puppet environment :)
+
 ## Login Page
 ![Login Page](https://github.com/propyless/panopuppet/blob/dev/screenshots/pp_login.png)
 
