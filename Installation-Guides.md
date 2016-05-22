@@ -3,13 +3,13 @@ Installation processes for different distributions are found here.
 * **Current Guides**
   * RHEL
     * [RHEL/CentOS 7 (with setup.py)](#rhelcentos-7-with-setuppy)
+    * [RHEL/CentOS 7 (without setup.py - Includes instructions for SELinux contexts](#rhelcentos-7)
+  * Ubuntu/Debian
+    * [Debian/Jessie](#debianjessie)
 
 * **Deprecated Guides**
   * RHEL
     * [RHEL/CentOS 6](#rhelcentos-6)
-    * [RHEL/CentOS 7 (Includes instructions for SELinux contexts](#rhelcentos-7)
-  * Ubuntu/Debian
-    * [Debian/Jessie](#debianjessie)
 
 ## RHEL/CentOS 7 (With setup.py)
 
