@@ -13,7 +13,8 @@ Installation processes for different distributions are found here.
     * [Debian/Jessie](#debianjessie)
 
 ## RHEL/CentOS 7 (With setup.py)
-_This guide uses @sheijmans guide for RHEL/CentOS7 as a base but has been modified to install panopuppet the new way. So thank you for contributing with your fantastic guide! _
+
+_This guide uses @sheijmans guide for RHEL/CentOS7 as a base but has been modified to install panopuppet the new way. So thank you for contributing with your fantastic guide!_
 
 **Preparation**
 ```
