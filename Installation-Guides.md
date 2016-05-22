@@ -7,7 +7,6 @@ Installation processes for different distributions are found here.
 * **Deprecated Guides**
   * RHEL
     * [RHEL/CentOS 6](#rhelcentos-6)
-
     * [RHEL/CentOS 7 (Includes instructions for SELinux contexts](#rhelcentos-7)
   * Ubuntu/Debian
     * [Debian/Jessie](#debianjessie)
