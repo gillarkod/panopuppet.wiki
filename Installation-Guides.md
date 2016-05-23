@@ -407,7 +407,7 @@ $ sudo systemctl restart httpd24-httpd
 ## Debian/jessie
 
 1) Install Debian packages needed
-* apt-get install git gcc make python3 python3-dev cyrus-sasl2-dbg libsasl2-dev virtualenvwrapper python3-arrow python3-requests python3-pip libldap2-dev libyaml libyaml-dev apache2 apache2-dev
+* apt-get install git gcc make python3 python3-dev cyrus-sasl2-dbg libsasl2-dev virtualenvwrapper python3-arrow python3-requests python3-pip libldap2-dev libyaml libyaml-dev apache2 apache2-dev python-setuptools pyconfigure python-dev libsasl2-dev
 
 2) Setup apache config
 * hostname=$(hostname -f)
@@ -416,7 +416,7 @@ $ sudo systemctl restart httpd24-httpd
 WSGISocketPrefix /var/run/wsgi
 <VirtualHost *:80>
     ServerName $hostname
-    WSGIDaemonProcess panopuppet user=www-data group=www-data threads=5 python-path=/opt/panopuppet:/srv/.virtualenvs/panopuppet/lib/python3.3/site-packages
+    WSGIDaemonProcess panopuppet user=www-data group=www-data threads=5 python-path=/opt/panopuppet
     WSGIScriptAlias / /opt/panopuppet/puppet/wsgi.py
     ErrorLog /var/log/apache2/panopuppet.error.log
     CustomLog /var/log/apache2/panopuppet.access.log combined
@@ -471,7 +471,18 @@ TIME_ZONE
 7) Ownership must be changed to apache user
 * chown -R www-data:www-data /opt/panopuppet
 
-8) start apache service
+8) Set up DB directory
+* mkdir /var/www/panopuppet/
+* chown www-data:www-data /var/www/panopuppet/
+
+9) Install panopuppet executeables
+* python3 ./setup.py build
+* python3 ./setup.py install
+
+10) Setup local sqlite DB
+* ???
+
+11) start apache service
 * service apache2 restart
 
 
