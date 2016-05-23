@@ -44,7 +44,8 @@ Enable rh-python34 in httpd24;
 ```
 $ sudo vim /opt/rh/httpd24/service-environment
 ```
-Add rh-python34 to HTTPD24_HTTPD_SCLS_ENABLED;
+Add rh-python34 to HTTPD24_HTTPD_SCLS_ENABLED.  
+**Contents;**
 ```
 HTTPD24_HTTPD_SCLS_ENABLED="httpd24 rh-python34"
 ```
@@ -120,17 +121,22 @@ WSGISocketPrefix /var/run/wsgi
     </Directory>
 </VirtualHost>
 ```
-7) Create folders for static files, wsgi.py, manage.py, config.yaml
+7) Create files and folder for static files, wsgi.py, manage.py and config.yaml
 ```
 $ sudo mkdir /opt/rh/httpd24/root/var/www/pp.your.domain.com
 $ cd /opt/rh/httpd24/root/var/www/pp.your.domain.com
 $ sudo touch config.yaml manage.py wsgi.py
 ```
 
-8) Populate the PanoPuppet configuration and make sure that it will work for your PuppetDB Environment.
-Important configuration that you need to set. The rest you will have to work out yourself (PuppetDB, Run Time, SSL Certificates etc..)
+8) Populate the PanoPuppet configuration and make sure that it will work for your PuppetDB Environment.  
+Important configuration that you need to set.  
+The rest you will have to work out yourself (PuppetDB, Run Time, SSL Certificates etc..)
 ```
-SQLITE_DIR: '/opt/rh/httpd24/root/var/www/pp.your.domain.com/'
+$ sudo vim config.yaml
+```
+**Contents;**
+```
+SQLITE_DIR: '/opt/rh/httpd24/root/var/www/pp.your.domain.com'
 SECRET_KEY: <CHANGE TO SOMETHING ELSE>
 DEBUG: false
 TEMPLATE_DEBUG: false
@@ -138,10 +144,10 @@ ALLOWED_HOSTS:
   - '*' # Allow all to access basically
 LANGUAGE_CODE: <your lang code>
 TIME_ZONE: <Your preferred timezone>
-STATIC_ROOT: '/opt/rh/httpd24/root/var/www/pp.takeshi.se/staticfiles'
+STATIC_ROOT: '/opt/rh/httpd24/root/var/www/pp.your.domain.com/staticfiles'
 ```
 
-9) Populate wsgi.py and configure it with the location for the PanoPuppet configuration file.
+9) Populate wsgi.py and configure it with the location for the PanoPuppet configuration file.  
 _I will assume that you are still in the folder we changed our cwd to in step 8._
 ```
 $ sudo vim wsgi.py
