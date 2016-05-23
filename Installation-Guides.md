@@ -401,7 +401,6 @@ $ sudo chown -R apache:apache /srv/repo/panopuppet
 ```
 $ sudo setsebool -P httpd_can_network_connect on
 $ sudo semanage fcontext -a -t httpd_sys_content_t "/srv/repo/panopuppet/panopuppet(/.*)?"
-$ sudo semanage fcontext -a -t httpd_sys_content_t "/srv/repo/panopuppet/panopuppet/pano(/.*)?"
 $ sudo semanage fcontext -a -t httpd_sys_rw_content_t "/srv/repo/panopuppet/panopuppet/pano/views(/.*)?"
 $ sudo semanage fcontext -a -t httpd_sys_rw_content_t "/srv/repo/panopuppet/panopuppet/pano/methods(/.*)?"
 $ sudo semanage fcontext -a -t httpd_sys_rw_content_t "/srv/repo/panopuppet/panopuppet/pano/puppetdb(/.*)?"
