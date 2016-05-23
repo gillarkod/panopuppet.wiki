@@ -20,8 +20,6 @@ _This guide uses @sheijmans guide for RHEL/CentOS7 as a base but has been modifi
 **Preparation**
 ```
 $ sudo yum install git vim wget
-$ sudo mkdir -p /srv/repo
-$ sudo chown -R <user> /srv
 $ cd /tmp
 $ git clone https://github.com/propyless/panopuppet.git panopuppet  
 ```
