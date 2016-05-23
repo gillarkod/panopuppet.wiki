@@ -13,7 +13,7 @@ Installation processes for different distributions are found here.
 
 # RHEL/CentOS
 
-## RHEL/CentOS 7 (With setup.py)
+## RHEL/CentOS 7 (with setup.py)
 
 _This guide uses @sheijmans guide for RHEL/CentOS7 as a base but has been modified to install panopuppet the new way. So thank you for contributing with your fantastic guide!_
 
@@ -224,7 +224,7 @@ This installation "guide" assumes that panopuppet has been extracted to /srv/rep
 ```
 $ sudo yum install git
 $ sudo mkdir -p /srv/repo
-$ sudo chown -R <user> /srv
+$ sudo chown -R `whoami`  /srv
 $ cd /srv/repo
 $ git clone https://github.com/propyless/panopuppet.git panopuppet  
 ```
@@ -298,7 +298,7 @@ LoadModule wsgi_module modules/mod_wsgi.so
 5) Create a virtualenv instance for panopuppet.
 ```
 $ sudo mkdir /srv/.virtualenvs
-$ sudo chown <user> /srv/.virtualenvs
+$ sudo chown `whoami`  /srv/.virtualenvs
 $ cd /srv/.virtualenvs
 $ virtualenv panopuppet
 $ cd panopuppet/
@@ -321,7 +321,7 @@ WSGISocketPrefix /var/run/wsgi
 <VirtualHost *:80>
     ServerName pp.your.domain.com
     WSGIDaemonProcess panopuppet user=apache group=apache threads=5 python-path=/srv/repo/panopuppet:/srv/.virtualenvs/panopuppet/lib/python3.4/site-packages
-    WSGIScriptAlias / /srv/repo/panopuppet/puppet/wsgi.py
+    WSGIScriptAlias / /srv/repo/panopuppet/panopuppet/puppet/wsgi.py
     ErrorLog /var/log/httpd24/panopuppet.error.log
     CustomLog /var/log/httpd24/panopuppet.access.log combined
 
@@ -329,6 +329,7 @@ WSGISocketPrefix /var/run/wsgi
     <Directory /srv/staticfiles>
 	    Require all granted
     </Directory>
+
     <Directory /srv/repo/panopuppet>
         Require all granted
     </Directory>
@@ -339,7 +340,7 @@ WSGISocketPrefix /var/run/wsgi
 </VirtualHost>
 ```
 
-8) Configure PanoPuppet config.yaml file.
+8) Create and configure PanoPuppet config.yaml file.
 ```
 $ cp /srv/repo/panopuppet/config.yaml.example /srv/repo/panopuppet/config.yaml
 ```
@@ -349,16 +350,33 @@ Please note that the example configuration file contains an example for puppetdb
 Depending on your puppet infrastructure you may or may not need to specify public, private and cacert to authenticate
 with puppetdb, puppetmaster filebucket and fileserver.
 
-9) Populate the /srv/staticfiles directory with the staticfiles.
+9) Create PanoPuppet manage.py and populate the /srv/staticfiles directory with the staticfiles.
 ```
 $ sudo mkdir /srv/staticfiles
-$ sudo chown <user> /srv/staticfiles 
+$ sudo chown `whoami` /srv/staticfiles
 $ cd /srv/repo/panopuppet
+$ vim manage.py  
+```
+Contents;
+```
+#!/usr/bin/env python
+import os
+import sys
+
+os.environ['PP_CFG'] = '/srv/repo/panopuppet/config.yaml'
+
+if __name__ == "__main__":
+	os.environ.setdefault("DJANGO_SETTINGS_MODULE", "panopuppet.puppet.settings")
+	from django.core.management import execute_from_command_line
+	execute_from_command_line(sys.argv)
+```
+We can now collect the staticfiles required for panopuppet and django admin pages.
+```
 $ python manage.py collectstatic
 ```
 Say 'yes' to the question it might ask about overwriting files in the /srv/collectstatic folder.
 
-10) Populate the django database so that usvar data =ers logging in with LDAP or local users are populated into django.
+10) Populate the django database so that users logging in with LDAP or local users are populated into django.
 ```
 $ python manage.py makemigrations
 $ python manage.py migrate
@@ -382,19 +400,14 @@ $ sudo chown -R apache:apache /srv/repo/panopuppet
 13) Configure SELinux for panopuppet
 ```
 $ sudo setsebool -P httpd_can_network_connect on
-$ sudo semanage fcontext -a -t httpd_sys_content_t "/srv/repo/panopuppet/pano(/.*)?"
-$ sudo semanage fcontext -a -t httpd_sys_rw_content_t "/srv/repo/panopuppet/pano/__pycache__(/.*)?"
-$ sudo semanage fcontext -a -t httpd_sys_rw_content_t "/srv/repo/panopuppet/pano/methods/__pycache__(/.*)?"
-$ sudo semanage fcontext -a -t httpd_sys_content_t "/srv/repo/panopuppet/puppet(/.*)?"
-$ sudo semanage fcontext -a -t httpd_sys_rw_content_t "/srv/repo/panopuppet/puppet/__pycache__(/.*)?"
-$ sudo semanage fcontext -a -t httpd_sys_rw_content_t "/srv/repo/panopuppet/pano/puppetdb/__pycache__(/.*)?"
-$ sudo semanage fcontext -a -t httpd_sys_rw_content_t "/srv/repo/panopuppet/pano/templatetags(/.*)?"
-$ sudo semanage fcontext -a -t httpd_sys_rw_content_t "/srv/repo/panopuppet/pano/views"
-$ sudo semanage fcontext -a -t httpd_sys_rw_content_t "/srv/repo/panopuppet/pano/views/api/__pycache__(/.*)?"
-$ sudo semanage fcontext -a -t httpd_sys_rw_content_t "/srv/repo/panopuppet/pano/views/__pycache__(/.*)?"
+$ sudo semanage fcontext -a -t httpd_sys_content_t "/srv/repo/panopuppet/panopuppet(/.*)?"
+$ sudo semanage fcontext -a -t httpd_sys_content_t "/srv/repo/panopuppet/panopuppet/pano(/.*)?"
+$ sudo semanage fcontext -a -t httpd_sys_rw_content_t "/srv/repo/panopuppet/panopuppet/pano/views/api(/.*)?"
+$ sudo semanage fcontext -a -t httpd_sys_rw_content_t "/srv/repo/panopuppet/panopuppet/pano/methods(/.*)?"
+$ sudo semanage fcontext -a -t httpd_sys_rw_content_t "/srv/repo/panopuppet/panopuppet/pano/puppetdb(/.*)?"
 $ sudo semanage fcontext -a -t httpd_sys_content_t "/srv/repo/panopuppet/config.yaml"
 $ sudo semanage fcontext -a -t httpd_sys_rw_content_t "/srv/repo/panopuppet"
-$ sudo semanage fcontext -a -t httpd_sys_rw_content_t "/srv/repo/panopuppet/db.sqlite3"
+$ sudo semanage fcontext -a -t httpd_sys_rw_content_t "/srv/repo/panopuppet/panopuppet.db.sqlite3"
 $ sudo semanage fcontext -a -t httpd_sys_content_t "/srv/staticfiles(/.*)?"
 $ sudo semanage fcontext -a -t bin_t "/srv/.virtualenvs/panopuppet/bin(/.*)?"
 $ sudo semanage fcontext -a -t lib_t "/srv/.virtualenvs/panopuppet/lib(/.*)?"
