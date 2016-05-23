@@ -453,8 +453,8 @@ EOF
 * cd /opt
 * git clone https://github.com/propyless/panopuppet.git
 * cd /opt/panopuppet/
-* cp config.yaml.example config.yaml
-* vi config.yaml # set parameters for
+* cp config.yaml.example /etc/panopuppet/config.yaml
+* vi /etc/panopuppet/config.yaml # set parameters for
 ```
 PUPPETMASTER_CLIENTBUCKET_HOST
 PUPPETMASTER_FILESERVER_HOST
@@ -463,12 +463,12 @@ ALLOWED_HOSTS
 TIME_ZONE
 ```
 
-6) Setup panopuppet files 
-* python3 manage.py migrate
-* python3 manage.py createsuperuser
-* python3 manage.py makemigrations
+6) Setup panopuppet files (maybe not needed with version 1.3)
+* python3 ./panopuppet/manage.py migrate
+* python3 ./panopuppet/manage.py createsuperuser
+* python3 ./panopuppet/manage.py makemigrations
 
-7) Ownership must be changed to apache user
+7) Ownership must be changed to apache user (maybe not needed with version 1.3)
 * chown -R www-data:www-data /opt/panopuppet
 
 8) Set up DB directory
@@ -480,7 +480,17 @@ TIME_ZONE
 * python3 ./setup.py install
 
 10) Setup local sqlite DB
-* ???
+* restart apache service and connect to panopuppet webservice => creates /var/www/panopuppet/panopuppet.db.sqlite3
+* python3 ./panopuppet/manage.py startproject production
+* python3 ./panopuppet/manage.py collectstatic
+* python3 ./panopuppet/manage.py syncdb
+
+if you want to add a different user:
+* python3 ./panopuppet/manage.py createsuperuser
+
+maybe some old data have to be migrated:
+* python3 ./panopuppet/manage.py makemigrations
+* python3 ./panopuppet/manage.py migrate
 
 11) start apache service
 * service apache2 restart
