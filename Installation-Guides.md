@@ -3,7 +3,7 @@ Installation processes for different distributions are found here.
 * **Current Guides**
   * RHEL
     * [RHEL/CentOS 7 (with setup.py)](#rhelcentos-7-with-setuppy)
-    * [RHEL/CentOS 7 (without setup.py - Includes instructions for SELinux contexts](#rhelcentos-7)
+    * [RHEL/CentOS 7 (without setup.py - includes instructions for SELinux contexts)](#rhelcentos-7-without-setuppy---includes-instructions-for-selinux-contexts)
   * Ubuntu/Debian
     * [Debian/Jessie](#debianjessie)
 
@@ -219,7 +219,7 @@ $ sudo chown -R apache:apache /opt/rh/httpd24/root/var/www/pp.your.domain.com
 $ sudo systemctl restart httpd24-httpd
 ```
 
-## RHEL/CentOS 7
+## RHEL/CentOS 7 (without setup.py - includes instructions for SELinux contexts)
 This installation "guide" assumes that panopuppet has been extracted to /srv/repo
 ```
 $ sudo yum install git
