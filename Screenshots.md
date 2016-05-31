@@ -1,4 +1,4 @@
-One could ask, how does panopuppet look?
+One could ask, how does PanoPuppet look?
 So take a look and imagine it available in your puppet environment :)
 
 ## Login Page
