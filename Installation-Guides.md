@@ -15,7 +15,7 @@ Installation processes for different distributions are found here.
 
 ## RHEL/CentOS 7 (with setup.py)
 
-_This guide uses @sheijmans guide for RHEL/CentOS7 as a base but has been modified to install panopuppet the new way. So thank you for contributing with your fantastic guide!_
+_This guide uses @sheijmans guide for RHEL/CentOS7 as a base but has been modified to install PanoPuppet the new way. So thank you for contributing with your fantastic guide!_
 
 **Preparation**
 ```
@@ -62,7 +62,7 @@ $ sudo firewall-cmd --add-service=http
 ```
 
 4) Compile mod_wsgi for rh-python34.  
-rh-python34-mod_wsgi contains a 'bug' which will segfault panopuppet, that's why we compile the latest version.
+rh-python34-mod_wsgi contains a 'bug' which will segfault PanoPuppet, that's why we compile the latest version.
 ```
 $ cd
 $ scl enable rh-python34 bash
@@ -90,12 +90,12 @@ $ sudo vim /opt/rh/httpd24/root/etc/httpd/conf.modules.d/10-mod_wsgi-4421.conf
 LoadModule wsgi_module modules/mod_wsgi.so
 ```
 
-5) Install the python modules needed for panopuppet to function.
+5) Install the python modules needed for PanoPuppet to function.
 ```
 $ cd /tmp/panopuppet
 $ python setup.py install
 ```
-6) Create Panopuppet config for httpd24.
+6) Create PanoPuppet config for httpd24.
 ```
 $ sudo vim /opt/rh/httpd24/root/etc/httpd/conf.d/panopuppet.conf
 ```
@@ -192,8 +192,8 @@ if __name__ == "__main__":
     from django.core.management import execute_from_command_line
     execute_from_command_line(sys.argv)
 ```
-We can now collect the staticfiles required for panopuppet and django admin pages.
-The reason we do this manually is so that all the css files for both panopuppet and the django admin pages are present in the same directory.
+We can now collect the staticfiles required for PanoPuppet and django admin pages.
+The reason we do this manually is so that all the css files for both PanoPuppet and the django admin pages are present in the same directory.
 ```
 $ sudo python manage.py collectstatic
 ```
@@ -220,7 +220,7 @@ $ sudo systemctl restart httpd24-httpd
 ```
 
 ## RHEL/CentOS 7 (without setup.py - includes instructions for SELinux contexts)
-This installation "guide" assumes that panopuppet has been extracted to /srv/repo
+This installation "guide" assumes that PanoPuppet has been extracted to /srv/repo
 ```
 $ sudo yum install git
 $ sudo mkdir -p /srv/repo
@@ -266,7 +266,7 @@ $ sudo firewall-cmd --add-service=http
 ```
 
 4) Compile mod_wsgi for rh-python34.  
-rh-python34-mod_wsgi contains a 'bug' which will segfault panopuppet, that's why we compile the latest version.
+rh-python34-mod_wsgi contains a 'bug' which will segfault PanoPuppet, that's why we compile the latest version.
 ```
 $ cd
 $ scl enable rh-python34 bash
@@ -295,7 +295,7 @@ Contents;
 LoadModule wsgi_module modules/mod_wsgi.so
 ```
 
-5) Create a virtualenv instance for panopuppet.
+5) Create a virtualenv instance for PanoPuppet.
 ```
 $ sudo mkdir /srv/.virtualenvs
 $ sudo chown `whoami`  /srv/.virtualenvs
@@ -305,13 +305,13 @@ $ cd panopuppet/
 $ source bin/activate
 ```
 
-6) Install the python modules needed for panopuppet to function.
+6) Install the python modules needed for PanoPuppet to function.
 ```
 $ cd /srv/repo/panopuppet
 $ pip install -r requirements.txt
 ```
 
-7) Create Panopuppet config for httpd24.
+7) Create PanoPuppet config for httpd24.
 ```
 sudo vim /opt/rh/httpd24/root/etc/httpd/conf.d/panopuppet.conf
 ```
@@ -370,7 +370,7 @@ if __name__ == "__main__":
 	from django.core.management import execute_from_command_line
 	execute_from_command_line(sys.argv)
 ```
-We can now collect the staticfiles required for panopuppet and django admin pages.
+We can now collect the staticfiles required for PanoPuppet and django admin pages.
 ```
 $ python manage.py collectstatic
 ```
@@ -389,15 +389,15 @@ $ python manage.py createsuperuser
 ```
 You are able to create some other users in the admin page located at http://pp.your.domain.com/puppetadmin
 
-12) chown the /srv/repo/panopuppet directory recursively to the http user you want running panopuppet.
-This is to make sure that the panopuppet application can access the local database containing users etc.
+12) chown the /srv/repo/panopuppet directory recursively to the http user you want running PanoPuppet.
+This is to make sure that the PanoPuppet application can access the local database containing users etc.
 Support for other databases will be added at a later time.
 Make sure to replace 'apache' with the appropriate user and group.
 ```
 $ sudo chown -R apache:apache /srv/repo/panopuppet
 ```
 
-13) Configure SELinux for panopuppet
+13) Configure SELinux for PanoPuppet.
 ```
 $ sudo setsebool -P httpd_can_network_connect on
 $ sudo semanage fcontext -a -t httpd_sys_content_t "/srv/repo/panopuppet/panopuppet(/.*)?"
@@ -482,7 +482,7 @@ ALLOWED_HOSTS
 TIME_ZONE
 ```
 
-6) Setup panopuppet files (maybe not needed with version 1.3)
+6) Setup PanoPuppet files (maybe not needed with version 1.3)
 * python3 ./panopuppet/manage.py migrate
 * python3 ./panopuppet/manage.py createsuperuser
 * python3 ./panopuppet/manage.py makemigrations
@@ -494,12 +494,12 @@ TIME_ZONE
 * mkdir /var/www/panopuppet/
 * chown www-data:www-data /var/www/panopuppet/
 
-9) Install panopuppet executeables
+9) Install PanoPuppet executeables
 * python3 ./setup.py build
 * python3 ./setup.py install
 
 10) Setup local sqlite DB
-* restart apache service and connect to panopuppet webservice => creates /var/www/panopuppet/panopuppet.db.sqlite3
+* restart apache service and connect to PanoPuppet webservice => creates /var/www/panopuppet/panopuppet.db.sqlite3
 * python3 ./panopuppet/manage.py startproject production
 * python3 ./panopuppet/manage.py collectstatic
 * python3 ./panopuppet/manage.py syncdb
@@ -518,7 +518,7 @@ maybe some old data have to be migrated:
 # Deprecated guides
 
 ## RHEL/CentOS 6
-This installation "guide" assumes that panopuppet has been extracted to /srv/repo
+This installation "guide" assumes that PanoPuppet has been extracted to /srv/repo
 ```
 mkdir -p /srv/repo
 cd /srv/repo
@@ -557,7 +557,7 @@ After adding the above lines we need to create the /srv/.virtualenvs directory.
 $ mkdir /srv/.virtualenvs
 ```
 
-5) Create a virtualenv instance for panopuppet. (Make sure that you sourced the bashrc file after modifying it)
+5) Create a virtualenv instance for PanoPuppet. (Make sure that you sourced the bashrc file after modifying it)
 ```
 $ which python3
 ```
@@ -579,7 +579,7 @@ $ deactivate
 $ workon panopuppet
 ```
 
-7)We will install the python modules needed for panopuppet to function.
+7)We will install the python modules needed for PanoPuppet to function.
 ```
 $ cd /srv/repo/panopuppet
 $ pip install -r requirements.txt
@@ -630,8 +630,8 @@ $ python manage.py collectstatic
 ```
 Say yes to the question it might ask about overwriting files in the /srv/collectstatic folder.
 
-12) chown the /srv/repo/panopuppet directory recursively to the http user you want running panopuppet.
-This is to make sure that the panopuppet application can access the local database containing users etc.
+12) chown the /srv/repo/panopuppet directory recursively to the http user you want running PanoPuppet.
+This is to make sure that the PanoPuppet application can access the local database containing users etc.
 Support for other databases will be added at a later time.
 Make sure to replace 'apache' with the appropriate user and group.
 ```
