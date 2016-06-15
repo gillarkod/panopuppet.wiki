@@ -128,7 +128,7 @@ $ cd /opt/rh/httpd24/root/var/www/pp.your.domain.com
 $ sudo touch config.yaml manage.py wsgi.py
 ```
 
-8) Populate the PanoPuppet configuration and make sure that it will work for your PuppetDB Environment.  
+8) Populate the PanoPuppet configuration and make sure that it will work for your PuppetDB environment.  
 Important configuration that you need to set.  
 The rest you will have to work out yourself (PuppetDB, Run Time, SSL Certificates etc..)
 ```
@@ -344,7 +344,7 @@ WSGISocketPrefix /var/run/wsgi
 ```
 $ cp /srv/repo/panopuppet/config.yaml.example /srv/repo/panopuppet/config.yaml
 ```
-Use your favourite text editor to modify the file with the correct values for your envionrment.
+Use your favourite text editor to modify the file with the correct values for your environment.
 Please note that the example configuration file contains an example for puppetdb connection with and without SSL.
 
 Depending on your puppet infrastructure you may or may not need to specify public, private and cacert to authenticate
