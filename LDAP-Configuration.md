@@ -6,7 +6,7 @@ This works with PanoPuppet v1.4; I need to try it out with v0.x as we use that t
 
 I worked this out myself, so please correct any assumptions or errors!
 
-## PanoPuppet , Django framework and user authentication
+## PanoPuppet, Django framework and user authentication
 
 PanoPuppet uses the Django framework which provides user authentication and different levels of access.
 
