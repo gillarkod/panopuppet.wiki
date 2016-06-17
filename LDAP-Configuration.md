@@ -1,28 +1,28 @@
 ## Introduction
 
-These are setup steps for using pano with Microsoft Active Directory which is an LDAP server. You could also use these steps to get pano working with other LDAP servers.
+These are setup steps for using PanoPuppet with Microsoft Active Directory which is an LDAP server. You could also use these steps to get PanoPuppet working with other LDAP servers.
 
-This works with panopuppet V1.4; I need to try it out with v0.x as we use that too.
+This works with PanoPuppet v1.4; I need to try it out with v0.x as we use that too.
 
 I worked this out myself, so please correct any assumptions or errors!
 
-## Pano, django framework and user authentication
+## PanoPuppet , Django framework and user authentication
 
-Pano uses the django framework which provides user authentication and different levels of access.
+PanoPuppet uses the Django framework which provides user authentication and different levels of access.
 
 django-auth-ldap provides the ldap authentication.
 
-When installing pano, you should create a local admin user (see pano install instructions). Once we have that, we can access the django user admin page for users: http://site/puppetadmin
+When installing PanoPuppet , you should create a local admin user (see PanoPuppet install instructions). Once we have that, we can access the Django user admin page for users: http://<site>/puppetadmin
 
 Login to that as the admin user, and then click on Users. You will see the admin user.
 
-When you login to pano as an LDAP user, the django framework will create a new user within Django and populate all the fields such as name, email, etc, from the LDAP attributes. You can check that with the link above.
+When you login to PanoPuppet as an LDAP user, the Django framework will create a new user within Django and populate all the fields such as name, email, etc, from the LDAP attributes. You can check that with the link above.
 
-## Mapping django user access levels in pano
+## Mapping Django user access levels in PanoPuppet 
 
-The django permissions are Active, Staff and Superuser; you can see these if you look at the admin user at the puppetadmin url.
+The Django permissions are Active, Staff and Superuser; you can see these if you look at the admin user at the puppetadmin url.
 
-Here are the django to pano mappings in the config.yaml:
+Here are the Django to PanoPuppet  mappings in the config.yaml:
 
 ```
 Active: LDAP_ALLOW_GRP
@@ -32,11 +32,11 @@ Superuser: LDAP_SUPERUSER_GRP
 
 I mapped all three of these security levels to get full admin access; you might want to experiment if you want less privileges.
 
-## LDAP groups, pano and django
+## LDAP groups, PanoPuppet and Django
 
-To allow the user to be provisioned in django, we need to pick groups from AD and map these to the levels of access in django/pano. 
+To allow the user to be provisioned in Django, we need to pick groups from AD and map these to the levels of access in Django/PanoPuppet . 
 
-The problem is mapping a group you identify in AD with the cn required by django. For example group 'UNIX Server Support' has cn:
+The problem is mapping a group you identify in AD with the cn required by Django. For example group 'UNIX Server Support' has cn:
 
 ```
 'CN=UNIX Server Support,OU=Administrative,OU=Groups,OU=Enterprise,DC=company,DC=co,DC=uk'.
@@ -78,7 +78,7 @@ LDAP_STAFF_GRP:
 
 The ldap search filter can be adapted (LDAP_FILTER); you can try different ldap attributes to search on until you are able to pick out user records from ldap. samAccountName works for us. 
 
-For pano v0.x this variable does not exist; instead find file puppet/settings.py, and set it here:
+For PanoPuppet v0.x this variable does not exist; instead find file puppet/settings.py, and set it here:
 
 ```
     AUTH_LDAP_USER_SEARCH = LDAPSearch(LDAP_USEARCH_PATH,
@@ -86,10 +86,10 @@ For pano v0.x this variable does not exist; instead find file puppet/settings.py
 #                                       ldap.SCOPE_SUBTREE, "(name=%(user)s)")
 ```
 
-For v0.x I was not getting the staff and superuser status fields ticked in the django user admin, so I bypassed this by setting ENABLE_PERMISSIONS: false in the config.yaml. We don't need this so I can live with this. The documentation does say you need to go and set staff and superuser manually: https://github.com/propyless/panopuppet/blob/v0.x-dev/README.md#ldap-permissions.
+For v0.x I was not getting the staff and superuser status fields ticked in the Django user admin, so I bypassed this by setting ENABLE_PERMISSIONS: false in the config.yaml. We don't need this so I can live with this. The documentation does say you need to go and set staff and superuser manually: https://github.com/propyless/panopuppet/blob/v0.x-dev/README.md#ldap-permissions.
 
 ## Debugging
 
-You can debug it by enabling the pano DEBUG settings in config.yaml and checking the debug in the apache pano logs (/var/log/httpd, etc).
+You can debug it by enabling the PanoPuppet DEBUG settings in config.yaml and checking the debug in the Apache PanoPuppet logs (/var/log/httpd, etc).
 
-You can also determine what LDAP settings are available in pano by looking at the setup.py.
+You can also determine what LDAP settings are available in PanoPuppet by looking at the setup.py.
