@@ -74,7 +74,13 @@ LDAP_STAFF_GRP:
   - 'CN=UNIX Server Support,OU=Administrative,OU=Groups,OU=Enterprise,DC=company,DC=co,DC=uk'
 ```
 
-The ldap search filter can be adapted (LDAP_FILTER); you can try different ldap attributes to search on until you are able to pick out user records from ldap. samAccountName works for us.
+The ldap search filter can be adapted (LDAP_FILTER); you can try different ldap attributes to search on until you are able to pick out user records from ldap. samAccountName works for us. For pano v0.x this variable does not exist; instead find file puppet/settings.py, and set it here:
+
+```
+    AUTH_LDAP_USER_SEARCH = LDAPSearch(LDAP_USEARCH_PATH,
+                                       ldap.SCOPE_SUBTREE, "(sAMAccountName=%(user)s)")
+#                                       ldap.SCOPE_SUBTREE, "(name=%(user)s)")
+```
 
 ## Debugging
 
