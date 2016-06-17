@@ -16,7 +16,7 @@ When installing pano, you should create a local admin user (see pano install ins
 
 Login to that as the admin user, and then click on Users. You will see the admin user.
 
-When you login to pano as an AD user, the django framework will create a new user within Django and populate all the fields such as name, email, etc, from the LDAP attributes. You can check that with the link above.
+When you login to pano as an LDAP user, the django framework will create a new user within Django and populate all the fields such as name, email, etc, from the LDAP attributes. You can check that with the link above.
 
 ## Mapping django user access levels in pano
 
@@ -24,9 +24,11 @@ The django permissions are Active, Staff and Superuser; you can see these if you
 
 Here are the django to pano mappings in the config.yaml:
 
+```
 Active: LDAP_ALLOW_GRP
 Staff: LDAP_STAFF_GRP
 Superuser: LDAP_SUPERUSER_GRP
+```
 
 I mapped all three of these security levels to get full admin access; you might want to experiment if you want less privileges.
 
@@ -34,18 +36,27 @@ I mapped all three of these security levels to get full admin access; you might 
 
 To allow the user to be provisioned in django, we need to pick groups from AD and map these to the levels of access in django/pano. 
 
-The problem is mapping a group you identify in AD with the cn required by django. For example group 'UNIX Server Support' has cn 'CN=UNIX Server Support,OU=Administrative,OU=Groups,OU=Enterprise,DC=company,DC=co,DC=uk'. How would you work that out?
+The problem is mapping a group you identify in AD with the cn required by django. For example group 'UNIX Server Support' has cn:
 
-Since these group names don't have the full cn when you look at them in MS Active Dir Users and Computers, we need to dig around in LDAP to find out what they are. I did it this way. Note that you can remove memberof if you want to see all LDAP attributes.
+```
+'CN=UNIX Server Support,OU=Administrative,OU=Groups,OU=Enterprise,DC=company,DC=co,DC=uk'.
+```
 
+How would you work that out?
+
+Since these group names don't have the full cn when you look at them in MS Active Directory Users and Computers, we need to dig around in LDAP to find out what they are. I did it this way. Note that you can remove memberof if you want to see all LDAP attributes.
+
+```
 # ldapsearch -o ldif-wrap=no -LLL -h ukdc1 -D "LDAP Search" -w "password" -b "dc=company,dc=co,dc=uk" -s sub "(&(objectclass=User)(sAMAccountName=johns))" memberof
 dn: CN=John Smith,OU=TSC,OU=Standard,OU=Users,OU=UK,DC=company,DC=co,DC=uk
 memberOf: CN=UNIX Server Support,OU=Administrative,OU=Groups,OU=Enterprise,DC=company,DC=co,DC=uk
 memberOf: CN=UK UNIX Admins,OU=Administrative,OU=Groups,OU=Enterprise,DC=company,DC=co,DC=uk
 memberOf: CN=Unix_Users,OU=Standard,OU=Groups,OU=Enterprise,DC=company,DC=co,DC=uk
+```
 
 So the ldap settings in config.yaml look like this:
 
+```
 # Or if you want ldap authentication uncomment this line and delete the one above
 AUTH_METHOD: 'ldap'
 LDAP_SERVER: 'ldap://ukdc1.company.co.uk'
@@ -61,6 +72,7 @@ LDAP_DENY_GRP:
 LDAP_SUPERUSER_GRP: 'CN=UNIX Server Support,OU=Administrative,OU=Groups,OU=Enterprise,DC=company,DC=co,DC=uk'
 LDAP_STAFF_GRP:
   - 'CN=UNIX Server Support,OU=Administrative,OU=Groups,OU=Enterprise,DC=company,DC=co,DC=uk'
+```
 
 The ldap search filter can be adapted (LDAP_FILTER); you can try different ldap attributes to search on until you are able to pick out user records from ldap. samAccountName works for us.
 
