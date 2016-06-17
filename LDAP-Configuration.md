@@ -74,13 +74,19 @@ LDAP_STAFF_GRP:
   - 'CN=UNIX Server Support,OU=Administrative,OU=Groups,OU=Enterprise,DC=company,DC=co,DC=uk'
 ```
 
-The ldap search filter can be adapted (LDAP_FILTER); you can try different ldap attributes to search on until you are able to pick out user records from ldap. samAccountName works for us. For pano v0.x this variable does not exist; instead find file puppet/settings.py, and set it here:
+## LDAP search filter
+
+The ldap search filter can be adapted (LDAP_FILTER); you can try different ldap attributes to search on until you are able to pick out user records from ldap. samAccountName works for us. 
+
+For pano v0.x this variable does not exist; instead find file puppet/settings.py, and set it here:
 
 ```
     AUTH_LDAP_USER_SEARCH = LDAPSearch(LDAP_USEARCH_PATH,
                                        ldap.SCOPE_SUBTREE, "(sAMAccountName=%(user)s)")
 #                                       ldap.SCOPE_SUBTREE, "(name=%(user)s)")
 ```
+
+I was not getting the staff and superuser status fields ticked in the django user admin, so I bypassed this by setting ENABLE_PERMISSIONS: false in the config.yaml. We don't need this so I can live with this.
 
 ## Debugging
 
