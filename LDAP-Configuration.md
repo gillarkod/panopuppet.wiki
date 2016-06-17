@@ -1,8 +1,8 @@
 ## Introduction
 
-Here I provide setup steps for using pano with Microsoft Active Directory which is an LDAP server. You could also use these steps to get pano worthing with other LDAP servers.
+These are setup steps for using pano with Microsoft Active Directory which is an LDAP server. You could also use these steps to get pano working with other LDAP servers.
 
-This works with panopuppet 1.4; I need to try it out with v0.x as we use that too.
+This works with panopuppet V1.4; I need to try it out with v0.x as we use that too.
 
 I worked this out myself, so please correct any assumptions or errors!
 
