@@ -86,7 +86,7 @@ For pano v0.x this variable does not exist; instead find file puppet/settings.py
 #                                       ldap.SCOPE_SUBTREE, "(name=%(user)s)")
 ```
 
-I was not getting the staff and superuser status fields ticked in the django user admin, so I bypassed this by setting ENABLE_PERMISSIONS: false in the config.yaml. We don't need this so I can live with this.
+I was not getting the staff and superuser status fields ticked in the django user admin, so I bypassed this by setting ENABLE_PERMISSIONS: false in the config.yaml. We don't need this so I can live with this. The user documentation does say you need to go and do this https://github.com/propyless/panopuppet/blob/v0.x-dev/README.md#ldap-permissions.
 
 ## Debugging
 
