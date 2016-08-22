@@ -90,6 +90,14 @@ For PanoPuppet <= 1.4.0 this variable does not exist; instead edit the file pano
 
 For v0.x I was not getting the staff and superuser status fields ticked in the Django user admin, so I bypassed this by setting ENABLE_PERMISSIONS: false in the config.yaml. We don't need this so I can live with this. The documentation does say you need to go and set staff and superuser manually: https://github.com/propyless/panopuppet/blob/v0.x-dev/README.md#ldap-permissions.
 
+## LDAP nested groups
+To enable nested groups you currently need to fix the file panopuppet/puppet/settings.py with the following settings.
+```
+    from django_auth_ldap.config import LDAPSearch, NestedActiveDirectoryGroupType
+...
+    AUTH_LDAP_GROUP_TYPE = NestedActiveDirectoryGroupType()
+```
+
 ## Debugging
 
 You can debug it by enabling the PanoPuppet DEBUG settings in config.yaml and checking the debug in the Apache PanoPuppet logs (/var/log/httpd, etc).
