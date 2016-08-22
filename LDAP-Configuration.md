@@ -12,7 +12,7 @@ PanoPuppet uses the Django framework which provides user authentication and diff
 
 django-auth-ldap provides the ldap authentication.
 
-When installing PanoPuppet , you should create a local admin user (see PanoPuppet install instructions). Once we have that, we can access the Django user admin page for users: http://<site>/puppetadmin
+When installing PanoPuppet , you should create a local admin user (see PanoPuppet install instructions). Once we have that, we can access the Django user admin page for users at http://pp.your.domain.com/puppetadmin
 
 Login to that as the admin user, and then click on Users. You will see the admin user.
 
