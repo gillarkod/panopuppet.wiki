@@ -2,7 +2,7 @@
 
 These are setup steps for using PanoPuppet with Microsoft Active Directory which is an LDAP server. You could also use these steps to get PanoPuppet working with other LDAP servers.
 
-This works with PanoPuppet v1.4; I need to try it out with v0.x as we use that too.
+This works with PanoPuppet v1.4.0; I need to try it out with v0.x as we use that too.
 
 I worked this out myself, so please correct any assumptions or errors!
 
@@ -74,16 +74,18 @@ LDAP_STAFF_GRP:
   - 'CN=UNIX Server Support,OU=Administrative,OU=Groups,OU=Enterprise,DC=company,DC=co,DC=uk'
 ```
 
+note: `on Windows 2012R2 AD with Centos7 needed to specify CN= instead of OU=, cannot easily find what triggers this change.`
+
 ## LDAP search filter
 
 The ldap search filter can be adapted (LDAP_FILTER); you can try different ldap attributes to search on until you are able to pick out user records from ldap. samAccountName works for us. 
 
-For PanoPuppet v0.x this variable does not exist; instead find file puppet/settings.py, and set it here:
+For PanoPuppet <= 1.4.0 this variable does not exist; instead edit the file panopuppet/puppet/settings.py, and set it there:
 
 ```
     AUTH_LDAP_USER_SEARCH = LDAPSearch(LDAP_USEARCH_PATH,
-                                       ldap.SCOPE_SUBTREE, "(sAMAccountName=%(user)s)")
-#                                       ldap.SCOPE_SUBTREE, "(name=%(user)s)")
+                                       ldap.SCOPE_SUBTREE, "(&(objectClass=User)(sAMAccountName=%(user)s))")
+#                                       ldap.SCOPE_SUBTREE, "(&(objectClass=User)(name=%(user)s))")
 ```
 
 For v0.x I was not getting the staff and superuser status fields ticked in the Django user admin, so I bypassed this by setting ENABLE_PERMISSIONS: false in the config.yaml. We don't need this so I can live with this. The documentation does say you need to go and set staff and superuser manually: https://github.com/propyless/panopuppet/blob/v0.x-dev/README.md#ldap-permissions.
